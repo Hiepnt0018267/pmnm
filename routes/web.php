@@ -52,3 +52,20 @@ Route::get('/banco/{n}', function ($n) {
 Route::fallback(function () {
     return view('error.404');
 });
+
+use App\Http\Controllers\AuthController;
+
+// Routes cho Commit 1
+Route::get('/signin', [AuthController::class, 'SignIn'])->name('signin');
+Route::post('/check-signin', [AuthController::class, 'CheckSignIn'])->name('check.signin');
+
+// Routes cho Commit 2
+Route::get('/nhap_tuoi', function () {
+    return view('nhap_tuoi');
+});
+Route::post('/save-age', [AuthController::class, 'SaveAge'])->name('save.age');
+
+// Route này được bảo vệ bởi Middleware 'checkage'
+Route::get('/trang-bi-mat', function () {
+    return "Bạn đã trên 18 tuổi và được phép truy cập trang này!";
+})->middleware('checkage');
